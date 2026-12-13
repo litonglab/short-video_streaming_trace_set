@@ -5,6 +5,7 @@
   <a href="https://github.com/litonglab/XPlayer/tree/main/third_party"><img src="https://img.shields.io/badge/XPlayer-Traces-2563eb" alt="XPlayer traces"></a>
   <a href="#数据集"><img src="https://img.shields.io/badge/Paths-89-397642" alt="89 network paths"></a>
   <a href="#数据集"><img src="https://img.shields.io/badge/Videos-100-555" alt="100 videos"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/litonglab/short-video_streaming_trace_set" alt="Apache 2.0 许可证"></a>
 </p>
 
 <p align="center">
@@ -40,7 +41,7 @@ head -n 5 trace_set/wifi/00.rtt
 head -n 4 trace_set/switch_trace/video_1.txt
 ```
 
-[格式指南](docs/zh-CN/formats.md)解释了这两个样本，并给出观看概率的计算示例。复现论文实验请使用 [XPlayer 锁定的轨迹版本](docs/zh-CN/formats.md#在-xplayer-中使用)。数据集主分支与实验版本的差异在于蜂窝网络的上行包轨迹。
+[格式指南](docs/zh-CN/formats.md)解释了这两个样本，并给出观看概率的计算示例。复现论文实验请使用 [XPlayer 锁定的轨迹版本](docs/zh-CN/formats.md#在-xplayer-中使用)。
 
 ## 数据分布
 
@@ -64,4 +65,4 @@ head -n 4 trace_set/switch_trace/video_1.txt
 
 包时间戳相对于各自轨迹的起点，观看时长按视频汇总。公开文件不含原始会话、用户和设备标识、网络标识、位置或原视频映射。
 
-[mpshell](https://github.com/Lazy-Tag/mpshell) · [实验指南](https://github.com/litonglab/XPlayer/blob/main/docs/zh-CN/experiments.md)
+[mpshell](https://github.com/Lazy-Tag/mpshell) · [实验指南](https://github.com/litonglab/XPlayer/blob/main/docs/zh-CN/experiments.md) · [Apache 2.0 许可证](LICENSE)

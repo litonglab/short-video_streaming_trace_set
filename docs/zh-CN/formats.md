@@ -53,16 +53,3 @@ cd XPlayer
 ```
 
 [XPlayer 的配对逻辑](https://github.com/litonglab/XPlayer/blob/main/script/experiments/traces.py)依次选取每条路径，根据随机种子从另一类网络中抽取一条满足条件的路径。同一条路径可以多次作为配对路径。因此，每个实验组包含两条路径，具体的组合由实验脚本生成。
-
-| 数据版本 | Wi-Fi 上行 | 蜂窝上行 |
-| --- | --- | --- |
-| [XPlayer 实验版本](https://github.com/litonglab/short-video_streaming_trace_set/tree/05eb80d2fcf4a0600c3a21bafd025f2f0bcd0c11) | 与下行相同 | 与下行相同 |
-| [数据集主分支](https://github.com/litonglab/short-video_streaming_trace_set/tree/main) | 与下行相同 | 独立上行轨迹 |
-
-要使用独立的蜂窝上行轨迹，按[使用方法](../../README.zh-CN.md#使用方法)将数据集克隆到与 XPlayer 同级的目录。然后在 XPlayer 根目录传入包含 `wifi/`、`cellular/` 和 `switch_trace/` 的目录。
-
-```bash
-./script/run_test.py -m 1 --network-trace-dir "$PWD/../short-video_streaming_trace_set/trace_set"
-```
-
-该参数只影响本次运行，XPlayer 的子模块版本保持不变。

@@ -5,6 +5,7 @@
   <a href="https://github.com/litonglab/XPlayer/tree/main/third_party"><img src="https://img.shields.io/badge/XPlayer-Traces-2563eb" alt="XPlayer traces"></a>
   <a href="#dataset"><img src="https://img.shields.io/badge/Paths-89-397642" alt="89 network paths"></a>
   <a href="#dataset"><img src="https://img.shields.io/badge/Videos-100-555" alt="100 videos"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/litonglab/short-video_streaming_trace_set" alt="Apache 2.0 license"></a>
 </p>
 
 <p align="center">
@@ -48,8 +49,6 @@ head -n 4 trace_set/switch_trace/video_1.txt
 The [format guide](docs/formats.md) explains both samples and shows how to
 calculate viewing probabilities. To reproduce the paper’s experiments, use
 [XPlayer’s pinned inputs](docs/formats.md#use-with-xplayer).
-The current dataset branch and the experiment snapshot differ in their
-cellular uplink schedules.
 
 ## Distributions
 
@@ -76,4 +75,4 @@ Packet timestamps are relative to each trace. Viewing times are aggregated
 by video. The release omits raw sessions, user and device identifiers, network
 identifiers, locations and mappings to the original videos.
 
-[mpshell](https://github.com/Lazy-Tag/mpshell) · [Experiment guide](https://github.com/litonglab/XPlayer/blob/main/docs/experiments.md)
+[mpshell](https://github.com/Lazy-Tag/mpshell) · [Experiment guide](https://github.com/litonglab/XPlayer/blob/main/docs/experiments.md) · [Apache 2.0 license](LICENSE)

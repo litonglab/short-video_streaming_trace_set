@@ -72,18 +72,3 @@ cd XPlayer
 takes each path in turn and uses a seeded draw to select an eligible path
 of the other type. A path may serve as a peer more than once. Each group
 therefore has two paths even though the dataset has no recorded pairings.
-
-| Dataset revision | Wi-Fi uplink | Cellular uplink |
-| --- | --- | --- |
-| [XPlayer snapshot](https://github.com/litonglab/short-video_streaming_trace_set/tree/05eb80d2fcf4a0600c3a21bafd025f2f0bcd0c11) | Mirrors downlink | Mirrors downlink |
-| [Dataset main](https://github.com/litonglab/short-video_streaming_trace_set/tree/main) | Mirrors downlink | Independent schedule |
-
-To use the independent cellular uplinks, clone the dataset as described in
-[Usage](../README.md#usage) alongside XPlayer. From the XPlayer root, pass
-the directory containing `wifi/`, `cellular/` and `switch_trace/`.
-
-```bash
-./script/run_test.py -m 1 --network-trace-dir "$PWD/../short-video_streaming_trace_set/trace_set"
-```
-
-This changes the inputs for that run and leaves the submodule checkout intact.

@@ -75,8 +75,8 @@ therefore has two paths even though the dataset has no recorded pairings.
 
 | Dataset revision | Wi-Fi uplink | Cellular uplink |
 | --- | --- | --- |
-| [XPlayer snapshot](https://github.com/Lazy-Tag/short-video_streaming_trace_set/tree/05eb80d2fcf4a0600c3a21bafd025f2f0bcd0c11) | Mirrors downlink | Mirrors downlink |
-| [Dataset main](https://github.com/Lazy-Tag/short-video_streaming_trace_set/tree/main) | Mirrors downlink | Independent schedule |
+| [XPlayer snapshot](https://github.com/litonglab/short-video_streaming_trace_set/tree/05eb80d2fcf4a0600c3a21bafd025f2f0bcd0c11) | Mirrors downlink | Mirrors downlink |
+| [Dataset main](https://github.com/litonglab/short-video_streaming_trace_set/tree/main) | Mirrors downlink | Independent schedule |
 
 To use the independent cellular uplinks, clone the dataset as described in
 [Usage](../README.md#usage) alongside XPlayer. From the XPlayer root, pass

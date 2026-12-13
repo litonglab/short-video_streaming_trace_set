@@ -39,7 +39,7 @@ Wi-Fi `00` and cellular `00` do not identify a measured pair.
 Inspect the first RTT samples and the viewing-time distribution for video 1.
 
 ```bash
-git clone https://github.com/Lazy-Tag/short-video_streaming_trace_set.git
+git clone https://github.com/litonglab/short-video_streaming_trace_set.git
 cd short-video_streaming_trace_set
 head -n 5 trace_set/wifi/00.rtt
 head -n 4 trace_set/switch_trace/video_1.txt

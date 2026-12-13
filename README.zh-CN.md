@@ -34,7 +34,7 @@
 查看第一条 Wi-Fi 路径的 RTT 采样和视频 1 的观看时长分布。
 
 ```bash
-git clone https://github.com/Lazy-Tag/short-video_streaming_trace_set.git
+git clone https://github.com/litonglab/short-video_streaming_trace_set.git
 cd short-video_streaming_trace_set
 head -n 5 trace_set/wifi/00.rtt
 head -n 4 trace_set/switch_trace/video_1.txt

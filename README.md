@@ -1,97 +1,79 @@
-# Short-Video Streaming Trace Set
+<h1 align="center">Short-Video Streaming Trace Set</h1>
 
-Short-Video Streaming Trace Set provides anonymized network-condition and user-swipe traces for reproducible evaluation of short-video streaming over Wi-Fi and cellular networks.
+<p align="center">
+  <a href="https://github.com/litonglab/XPlayer"><img src="https://img.shields.io/badge/NSDI%20%2727-Amphi-0f766e" alt="Amphi NSDI ’27"></a>
+  <a href="https://github.com/litonglab/XPlayer/tree/main/third_party"><img src="https://img.shields.io/badge/XPlayer-Traces-2563eb" alt="XPlayer traces"></a>
+  <a href="#dataset"><img src="https://img.shields.io/badge/Paths-89-397642" alt="89 network paths"></a>
+  <a href="#dataset"><img src="https://img.shields.io/badge/Videos-100-555" alt="100 videos"></a>
+</p>
 
-The traces are derived from request and playback logs collected from a large-scale production short-video service. For each network trace, consecutive requests are preserved in temporal order to capture time-varying bandwidth and RTT. User-swipe traces are released as aggregate viewing-time distributions derived from production playback sessions.
+<p align="center">
+  <a href="#dataset">Dataset</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#distributions">Distributions</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-Only anonymized experiment inputs are published. All timestamps are relative, IDs are arbitrary, and no user, device, network, geographic, or source-video identifiers are included.
+[Amphi](https://github.com/litonglab/XPlayer) uses this collection to replay
+changing network conditions and model when viewers swipe to the next video.
+The data comes from request and playback logs of a production short-video service.
 
 ## Dataset
 
-| Input | Count | Range |
-| --- | ---: | ---: |
-| Wi-Fi paths | 56 | 120.569–234.984 s |
-| Cellular paths | 33 | 120.679–234.585 s |
-| Network paths | 89 | 120.569–234.984 s |
-| User-swipe distributions | 100 | 10.169–29.967 s video duration |
+| Input | Count | Duration | Files |
+| --- | ---: | ---: | --- |
+| Wi-Fi paths | 56 | 120.569–234.984 s | [wifi/](trace_set/wifi/) |
+| Cellular paths | 33 | 120.679–234.585 s | [cellular/](trace_set/cellular/) |
+| Viewing-time distributions | 100 | 10.169–29.967 s | [switch_trace/](trace_set/switch_trace/) |
 
-```text
-trace_set/
-├── wifi/<id>.{down,up,rtt}
-├── cellular/<id>.{down,up,rtt}
-└── switch_trace/video_<id>.txt
+Network duration is the RTT replay period. For a video, duration is its full
+length. The 100 distributions summarize **10,222,512 viewing observations**.
+
+Each path has a downlink schedule (`.down`), an uplink schedule (`.up`) and a
+round-trip delay trace (`.rtt`). Path IDs are local to each network type.
+Wi-Fi `00` and cellular `00` do not identify a measured pair.
+
+## Usage
+
+Inspect the first RTT samples and the viewing-time distribution for video 1.
+
+```bash
+git clone https://github.com/Lazy-Tag/short-video_streaming_trace_set.git
+cd short-video_streaming_trace_set
+head -n 5 trace_set/wifi/00.rtt
+head -n 4 trace_set/switch_trace/video_1.txt
 ```
 
-Path IDs are unique only within each access type. The public release does not contain Wi-Fi/cellular pairing information.
+The [format guide](docs/formats.md) explains both samples and shows how to
+calculate viewing probabilities. To reproduce the paper’s experiments, use
+[XPlayer’s pinned inputs](docs/formats.md#use-with-xplayer).
+The current dataset branch and the experiment snapshot differ in their
+cellular uplink schedules.
 
-## Network Traces
+## Distributions
 
-Each path contains:
-
-- `<id>.down`: downlink packet-delivery trace;
-- `<id>.up`: uplink packet-delivery trace;
-- `<id>.rtt`: time-varying RTT trace.
-
-The `.down` and `.up` files follow the Mahimahi packet-trace format: each line is the relative delivery timestamp, in milliseconds, of one 1500-byte packet.
-
-```text
-43
-86
-129
-171
-```
-
-The cellular `.up` files contain independent uplink packet traces and preserve cellular uplink/downlink asymmetry. For Wi-Fi, each `.up` file is identical to its corresponding `.down`, so Wi-Fi uplink capacity is mirrored rather than independently measured.
-
-RTT traces use:
-
-```text
-rtt-trace-v1
-loop_ms 127804
-0 269
-1000 269
-2000 269
-```
-
-where each sample is `<relative_timestamp_ms> <rtt_ms>` and `loop_ms` specifies the replay period.
-
-## User-Swipe Traces
-
-Each `switch_trace/video_<id>.txt` contains the empirical viewing-time distribution of one anonymized video:
-
-```text
-22.987
-0.001 4
-0.002 6
-0.003 6
-```
-
-The first line is the video duration in seconds. Each remaining row is:
-
-```text
-<viewing_time_seconds> <observation_count>
-```
-
-The 100 released distributions contain 10,222,512 aggregate viewing observations. Raw playback events and mappings to source videos are not released.
-
-## Trace Characteristics
+Select any plot to open its PDF. The first row compares bandwidth, mean RTT
+and RTT variation across network paths.
 
 <p align="center">
-  <a href="figures/bbb_trace_bandwidth_cdf.pdf"><img src="figures/bbb_trace_bandwidth_cdf.png" width="32%"></a>
-  <a href="figures/bbb_trace_rtt_mean_cdf.pdf"><img src="figures/bbb_trace_rtt_mean_cdf.png" width="32%"></a>
-  <a href="figures/bbb_trace_rtt_variation_cdf.pdf"><img src="figures/bbb_trace_rtt_variation_cdf.png" width="32%"></a>
+  <a href="figures/bbb_trace_bandwidth_cdf.pdf"><img src="figures/bbb_trace_bandwidth_cdf.png" width="32%" alt="Bandwidth CDF"></a>
+  <a href="figures/bbb_trace_rtt_mean_cdf.pdf"><img src="figures/bbb_trace_rtt_mean_cdf.png" width="32%" alt="Mean RTT CDF"></a>
+  <a href="figures/bbb_trace_rtt_variation_cdf.pdf"><img src="figures/bbb_trace_rtt_variation_cdf.png" width="32%" alt="RTT variation CDF"></a>
 </p>
 
-The network traces capture substantial heterogeneity across Wi-Fi and cellular paths in both bandwidth and time-varying RTT.
+The second row shows video duration, observations per video and viewing time.
 
 <p align="center">
-  <a href="figures/video_duration_hist.pdf"><img src="figures/video_duration_hist.png" width="32%"></a>
-  <a href="figures/total_views_hist.pdf"><img src="figures/total_views_hist.png" width="32%"></a>
-  <a href="figures/watch_duration_hist.pdf"><img src="figures/watch_duration_hist.png" width="32%"></a>
+  <a href="figures/video_duration_hist.pdf"><img src="figures/video_duration_hist.png" width="32%" alt="Video duration"></a>
+  <a href="figures/total_views_hist.pdf"><img src="figures/total_views_hist.png" width="32%" alt="Observations per video"></a>
+  <a href="figures/watch_duration_hist.pdf"><img src="figures/watch_duration_hist.png" width="32%" alt="Viewing time"></a>
 </p>
-
-The swipe traces exhibit heavy-tailed video popularity and substantial variation in viewing time across videos, capturing heterogeneous swipe-away behavior in short-video streaming.
 
 ## Privacy
 
-The release contains only relative packet timestamps, RTT samples, and aggregate viewing-time histograms. Raw request/playback logs, wall-clock timestamps, user or device identifiers, network identifiers, collection locations, source-video metadata, and mappings to original records are not included.
+Packet timestamps are relative to each trace. Viewing times are aggregated
+by video. The release omits raw sessions, user and device identifiers, network
+identifiers, locations and mappings to the original videos.
+
+[mpshell](https://github.com/Lazy-Tag/mpshell) · [Experiment guide](https://github.com/litonglab/XPlayer/blob/main/docs/experiments.md)
